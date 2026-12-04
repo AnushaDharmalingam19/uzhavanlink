@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UzhavanLink • Tamil Nadu Smart Harvest & Agri-Logistics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- AUTH / LOGIN VIEW -->
+  <div id="authView" class="auth-shell">
+    <div class="auth-topbar">
+      <div class="brand-lockup">
+        <span class="brand-mark">🌾</span>
+        <div>
+          <div class="brand-title" data-i18n="brandName">UzhavanLink</div>
+          <div class="brand-sub" data-i18n="brandTagline">Tamil Nadu Smart Harvest, Market & Agri-Logistics Platform</div>
+        </div>
+      </div>
+      <div class="auth-topbar-actions">
+        <span id="authSyncPill" class="pill pill-neutral">Syncing...</span>
+        <button id="authLangBtn" class="btn btn-outline btn-sm" type="button">தமிழ்</button>
+      </div>
+    </div>
+
+    <div class="auth-grid">
+      <section class="auth-hero-card">
+        <span class="eyebrow-badge">PROTOTYPE v2.0 • TAMIL NADU</span>
+        <h1 data-i18n="loginTitle">Sign in to UzhavanLink</h1>
+        <p class="hero-lead" data-i18n="loginSubtitle">
+          Shared multi-device platform connecting Tamil Nadu Farmers, Buyers & Transporters
+        </p>
+
+        <div class="capability-list">
+          <div class="capability-item">
+            <span class="cap-icon">🗄️</span>
+            <div>
+              <strong data-i18n="overcomeNote1">Multi-User Shared Database & Auth</strong>
+              <p>Cross-browser & cross-device state persistence via shared server database & session tokens.</p>
+            </div>
+          </div>
+          <div class="capability-item">
+            <span class="cap-icon">📈</span>
+            <div>
+              <strong data-i18n="overcomeNote2">Live Agmarknet + Buyer Quotes</strong>
+              <p>30-day mandi curves blended with live district buyer bids and optional Agmarknet feed.</p>
+            </div>
+          </div>
+          <div class="capability-item">
+            <span class="cap-icon">🛣️</span>
+            <div>
+              <strong data-i18n="overcomeNote3">Real OSRM & TN Highway Routing</strong>
+              <p>Actual driving road distances & durations across all 38 Tamil Nadu districts.</p>
+            </div>
+          </div>
+          <div class="capability-item">
+            <span class="cap-icon">🌦️</span>
+            <div>
+              <strong data-i18n="overcomeNote4">AI Weather + Profit Harvest Planner</strong>
+              <p>7-day weather scoring, perishable heat alerts, and freight-adjusted net profit ranking.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="auth-form-card">
+        <div class="auth-tabs">
+          <button id="tabSignInBtn" class="auth-tab active" type="button" data-i18n="tabSignIn">Sign In</button>
+          <button id="tabRegisterBtn" class="auth-tab" type="button" data-i18n="tabRegister">Create Account</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <div class="field">
+            <label for="loginEmail" data-i18n="emailOrPhone">Email or Mobile Number</label>
+            <input id="loginEmail" type="text" required placeholder="farmer@uzhavan.in or 9842100101" />
+          </div>
+          <div class="field">
+            <label for="loginPassword" data-i18n="password">Password</label>
+            <input id="loginPassword" type="password" required placeholder="••••••" />
+          </div>
+          <div id="loginError" class="form-error hidden"></div>
+          <button class="btn btn-primary btn-block" type="submit" data-i18n="signInBtn">Sign In</button>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden">
+          <div class="form-row-2">
+            <div class="field">
+              <label for="regName" data-i18n="fullName">Full Name</label>
+              <input id="regName" type="text" required placeholder="Karthik M." />
+            </div>
+            <div class="field">
+              <label for="regPhone">Mobile</label>
+              <input id="regPhone" type="tel" required placeholder="9842012345" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="regEmail">Email</label>
+            <input id="regEmail" type="email" required placeholder="name@example.com" />
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="regRole" data-i18n="selectRole">Account Role</label>
+              <select id="regRole">
+                <option value="farmer" data-i18n="roleFarmer">Farmer</option>
+                <option value="buyer" data-i18n="roleBuyer">Buyer / Industry</option>
+                <option value="transporter" data-i18n="roleTransporter">Transporter</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="regDistrict" data-i18n="selectDistrict">Home District (Tamil Nadu)</label>
+              <select id="regDistrict"></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="regOrg" data-i18n="organization">Farm / Company / Fleet Name</label>
+            <input id="regOrg" type="text" placeholder="Cauvery Agro Farms" />
+          </div>
+          <div class="field">
+            <label for="regPassword" data-i18n="password">Password</label>
+            <input id="regPassword" type="password" minlength="4" required placeholder="Minimum 4 characters" />
+          </div>
+          <div id="registerError" class="form-error hidden"></div>
+          <button class="btn btn-primary btn-block" type="submit" data-i18n="registerBtn">Create Account & Enter</button>
+        </form>
+
+        <div class="demo-divider"><span data-i18n="demoQuickLogin">Instant Prototype Demo Logins</span></div>
+        <div class="demo-cards">
+          <button type="button" class="demo-card" data-demo-email="farmer@uzhavan.in">
+            <span class="demo-emoji">👨‍🌾</span>
+            <div>
+              <strong data-i18n="demoFarmerTitle">Farmer Demo</strong>
+              <small data-i18n="demoFarmerDesc">Muthukumar S. • Madurai</small>
+            </div>
+          </button>
+          <button type="button" class="demo-card" data-demo-email="buyer@uzhavan.in">
+            <span class="demo-emoji">🏭</span>
+            <div>
+              <strong data-i18n="demoBuyerTitle">Buyer / Industry Demo</strong>
+              <small data-i18n="demoBuyerDesc">Kongu Fresh Agro • Coimbatore</small>
+            </div>
+          </button>
+          <button type="button" class="demo-card" data-demo-email="transport@uzhavan.in">
+            <span class="demo-emoji">🚛</span>
+            <div>
+              <strong data-i18n="demoTransTitle">Transporter Demo</strong>
+              <small data-i18n="demoTransDesc">Cauvery Fleet • Salem</small>
+            </div>
+          </button>
+        </div>
+        <p class="demo-hint" data-i18n="demoPasswordHint">All demo accounts use password: 123456 (saved in shared server DB)</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- AUTHENTICATED APPLICATION SHELL -->
+  <div id="appShell" class="app-shell hidden">
+    <header class="topbar no-print">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <span class="brand-mark sm">🌾</span>
+          <div>
+            <div class="topbar-title" data-i18n="brandName">UzhavanLink</div>
+            <span id="appSyncPill" class="pill pill-success pill-xs">Shared DB Sync: Live</span>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="control-group">
+            <label for="roleSwitcher" data-i18n="roleLabel">Role</label>
+            <select id="roleSwitcher" class="select-compact">
+              <option value="farmer">Farmer</option>
+              <option value="buyer">Buyer / Industry</option>
+              <option value="transporter">Transporter</option>
+            </select>
+          </div>
+
+          <div class="control-group district-group">
+            <label for="globalDistrictSelect" data-i18n="districtLabel">District</label>
+            <select id="globalDistrictSelect" class="select-compact"></select>
+            <button id="gpsBtn" class="btn btn-soft btn-xs" type="button" title="Detect nearest Tamil Nadu district">
+              📍 <span data-i18n="useGps">Use GPS</span>
+            </button>
+          </div>
+
+          <button id="langToggleBtn" class="btn btn-outline btn-xs" type="button">தமிழ்</button>
+          <button id="syncNowBtn" class="btn btn-soft btn-xs" type="button" title="Refresh shared data">↻ <span data-i18n="syncNow">Sync</span></button>
+          <button id="settingsBtn" class="btn btn-soft btn-xs" type="button" title="Sync & Agmarknet API Settings">⚙️</button>
+
+          <div class="user-badge">
+            <span id="userAvatar" class="avatar-dot">M</span>
+            <div class="user-meta">
+              <strong id="userDisplayName">User</strong>
+              <small id="userDisplayOrg">Org</small>
+            </div>
+            <button id="logoutBtn" class="btn btn-danger-soft btn-xs" type="button" data-i18n="logout">Logout</button>
+          </div>
+        </div>
+      </div>
+
+      <nav id="roleNav" class="role-nav"></nav>
+    </header>
+
+    <main id="mainContent" class="main-container"></main>
+  </div>
+
+  <!-- MODAL ROOT -->
+  <div id="modalBackdrop" class="modal-backdrop hidden no-print">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal</h3>
+        <button id="modalCloseBtn" class="btn-icon" type="button">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastStack" class="toast-stack no-print"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
